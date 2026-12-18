@@ -6,6 +6,7 @@
   <title>Contact Safety Pro Installations - Get Your Free Consultation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/site.css">
   <style>
     .hero-gradient {
       background: linear-gradient(135deg, #f97316 0%, #ea580c 25%, #dc2626 50%, #b91c1c 75%, #991b1b 100%);
@@ -47,7 +48,7 @@
   <div class="max-w-7xl mx-auto px-4">
     <div class="flex justify-between items-center h-16">
       <a href="index.html" class="text-white font-extrabold text-xl flex items-center floating">
-        <i class="fas fa-shield-alt mr-2"></i>Safety Pro
+        <img src="assets/images/logo.jpeg" alt="Safety Pro Installations logo" class="brand-logo mr-2">Safety Pro
       </a>
       <!-- Mobile Menu Button -->
       <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
@@ -56,29 +57,29 @@
       
       <!-- Navigation Links - Desktop -->
       <ul class="hidden md:flex space-x-6 text-white font-semibold">
-        <li><a href="index.html" class="hover:text-orange-200 transition">Home</a></li>
-        <li><a href="services.html" class="hover:text-orange-200 transition">Services</a></li>
-        <!-- <li><a href="shop.html" class="hover:text-orange-200 transition">Shop</a></li>  SHOP IS REMOVED -->
-        <li><a href="about.html" class="hover:text-orange-200 transition">About</a></li>
-        <li><a href="contact.html" class="text-orange-200 border-b-2 border-white pb-1">Contact</a></li>
+        <li><a href="index.html" class="nav-link hover:text-orange-200 transition">Home</a></li>
+        <li><a href="services.html" class="nav-link hover:text-orange-200 transition">Services</a></li>
+        <!-- <li><a href="shop.html" class="nav-link hover:text-orange-200 transition">Shop</a></li>  SHOP IS REMOVED -->
+        <li><a href="about.html" class="nav-link hover:text-orange-200 transition">About</a></li>
+        <li><a href="contact.html" class="nav-link text-orange-200 border-b-2 border-white pb-1">Contact</a></li>
       </ul>
     </div>
     
     <!-- Mobile Menu - Hidden by default -->
     <div class="md:hidden hidden bg-orange-700 border-t border-orange-600" id="mobileMenu">
       <ul class="py-4 space-y-2">
-        <li><a href="index.html" class="block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Home</a></li>
-        <li><a href="services.html" class="block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Services</a></li>
-        <!-- <li><a href="shop.html" class="block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Shop</a></li> -->
-        <li><a href="about.html" class="block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">About</a></li>
-        <li><a href="contact.html" class="block px-4 py-2 text-orange-200 border-l-4 border-white">Contact</a></li>
+        <li><a href="index.html" class="mobile-link block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Home</a></li>
+        <li><a href="services.html" class="mobile-link block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Services</a></li>
+        <!-- <li><a href="shop.html" class="mobile-link block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Shop</a></li> -->
+        <li><a href="about.html" class="mobile-link block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">About</a></li>
+        <li><a href="contact.html" class="mobile-link block px-4 py-2 text-orange-200 border-l-4 border-white">Contact</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
 <!-- Enhanced Hero Section -->
-<section class="relative hero-gradient text-white py-32 mt-16 overflow-hidden">
+<section class="relative hero-gradient bg-photo photo-cctv tint-dark text-white py-32 mt-16 overflow-hidden">
   <div class="absolute inset-0 bg-black/20"></div>
   <div class="relative max-w-6xl mx-auto px-6 text-center slide-in">
     <div class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-6 py-2 mb-6">
@@ -94,7 +95,7 @@
 </section>
 
 <!-- Contact Methods & Form -->
-<section class="py-20 bg-white">
+<section class="py-20 bg-white bg-photo photo-smart1 tint-light">
   <div class="max-w-7xl mx-auto px-6">
     <!-- Contact Methods -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
@@ -196,7 +197,7 @@
 </section>
 
 <!-- FAQ Section -->
-<section class="py-20 bg-gradient-to-br from-gray-50 to-orange-50">
+<section class="py-20 bg-photo photo-house tint-light">
   <div class="max-w-7xl mx-auto px-6">
     <div class="text-center mb-16">
       <h2 class="text-4xl font-bold gradient-text mb-6">Frequently Asked Questions</h2>
@@ -304,12 +305,12 @@
 </script>
 
   <!-- Footer -->
-  <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-12">
+  <footer class="bg-photo photo-smart2 tint-dark bg-gradient-to-r from-gray-800 to-gray-900 text-white py-12">
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid md:grid-cols-4 gap-8">
         <div>
-          <h3 class="text-xl font-bold mb-4 flex items-center">
-            <i class="fas fa-shield-alt mr-2"></i>Safety Pro
+          <h3 class="text-xl font-bold mb-4 flex items-center brand-title">
+            <img src="assets/images/logo.jpeg" alt="Safety Pro Installations logo" class="footer-logo">Safety Pro
           </h3>
           <p class="text-gray-300 mb-4">Your trusted partner for smart home security solutions in Ghana.</p>
           <div class="flex space-x-4">
@@ -370,5 +371,6 @@
     }
   </script>
 
+  <script src="assets/site.js"></script>
 </body>
 </html>

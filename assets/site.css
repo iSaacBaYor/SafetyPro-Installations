@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Safety Pro Installations — shared UI styles
+   ========================================================================== */
+
+/* ---------- Brand logo ---------- */
+.brand-logo {
+  height: 46px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 5px 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+a:hover .brand-logo,
+.brand-logo:hover {
+  transform: rotate(-5deg) scale(1.07);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+.footer-logo {
+  height: 44px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 4px 8px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.brand-title:hover .footer-logo {
+  transform: rotate(-5deg) scale(1.08);
+}
+
+/* ---------- Navbar ---------- */
+#mainNav {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+#mainNav.nav-scrolled {
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+}
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+.mobile-link {
+  position: relative;
+  display: block;
+}
+.mobile-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  background: #ffffff;
+  transition: width 0.3s ease;
+}
+.mobile-link:hover::after {
+  width: 60%;
+}
+
+/* ---------- Buttons & pill links ---------- */
+a.rounded-full,
+button.rounded-full {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.35s ease,
+              background-color 0.3s ease,
+              color 0.3s ease;
+}
+section a.rounded-full:hover,
+footer a.rounded-full:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -10px rgba(249, 115, 22, 0.55);
+}
+section button.rounded-full:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -10px rgba(249, 115, 22, 0.55);
+}
+
+/* ---------- Cards ---------- */
+.card-hover:hover,
+.service-card:hover,
+.team-card:hover,
+.contact-card:hover,
+.product-card:hover {
+  border-color: rgba(249, 115, 22, 0.55) !important;
+}
+/* image zoom inside cards */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.6s ease;
+}
+.img-zoom:hover img {
+  transform: scale(1.07);
+}
+/* subtle lift for grid cards that lack hover styles */
+.hover-lift {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- Section background photos ---------- */
+.bg-photo {
+  background-size: cover;
+  background-position: center;
+}
+@media (min-width: 768px) {
+  .bg-photo {
+    background-attachment: fixed;
+  }
+}
+/* tints drawn as an inset shadow so they sit above the photo but below text */
+.tint-light {
+  box-shadow: inset 0 0 0 100vmax rgba(255, 251, 244, 0.85);
+}
+.tint-light-strong {
+  box-shadow: inset 0 0 0 100vmax rgba(255, 251, 244, 0.93);
+}
+.tint-dark {
+  box-shadow: inset 0 0 0 100vmax rgba(18, 11, 5, 0.58);
+}
+.tint-dark-soft {
+  box-shadow: inset 0 0 0 100vmax rgba(18, 11, 5, 0.42);
+}
+
+.photo-smart1  { background-image: url("images/smart-home-1.jpg") !important; }
+.photo-smart2  { background-image: url("images/smart-home-2.jpg") !important; }
+.photo-house   { background-image: url("images/modern-house.jpg") !important; }
+.photo-cctv    { background-image: url("images/cctv.jpg") !important; }
+.photo-tech    { background-image: url("images/tech-circuit.jpg") !important; }
+.photo-product1 { background-image: url("images/image%201.jpeg") !important; }
+.photo-product2 { background-image: url("images/image%202.jpeg") !important; }
+
+/* ---------- Footer social icons ---------- */
+footer a i.fab {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+footer a:hover i.fab {
+  transform: translateY(-4px) scale(1.2);
+  color: #fdba74;
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .bg-photo { background-attachment: scroll; }
+}
+
+/* ---------- Misc polish ---------- */
+html {
+  scroll-behavior: smooth;
+}
+section[id],
+[id] {
+  scroll-margin-top: 90px;
+}
+img {
+  user-select: none;
+}

@@ -6,6 +6,7 @@
   <title>Safety Pro Shop - Smart Home Security Products</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/site.css">
   <style>
     .product-card {
       transition: all 0.3s ease;
@@ -35,7 +36,7 @@
     <div class="flex justify-between items-center h-16">
       <!-- Logo / Brand -->
       <a href="index.html" class="text-white font-extrabold text-xl flex items-center">
-        <i class="fas fa-shield-alt mr-2"></i>Safety Pro
+        <img src="assets/images/logo.jpeg" alt="Safety Pro Installations logo" class="brand-logo mr-2">Safety Pro
       </a>
       
       <!-- Mobile Menu Button -->
@@ -45,11 +46,11 @@
       
       <!-- Navigation Links - Desktop -->
       <ul class="hidden md:flex space-x-6 text-white font-semibold items-center">
-        <li><a href="index.html" class="hover:text-orange-200 transition">Home</a></li>
-        <li><a href="services.html" class="hover:text-orange-200 transition">Services</a></li>
-        <li><a href="shop.html" class="text-orange-200 border-b-2 border-white pb-1">Shop</a></li>
-        <li><a href="about.html" class="hover:text-orange-200 transition">About</a></li>
-        <li><a href="contact.html" class="hover:text-orange-200 transition">Contact</a></li>
+        <li><a href="index.html" class="nav-link hover:text-orange-200 transition">Home</a></li>
+        <li><a href="services.html" class="nav-link hover:text-orange-200 transition">Services</a></li>
+        <li><a href="shop.html" class="nav-link text-orange-200 border-b-2 border-white pb-1">Shop</a></li>
+        <li><a href="about.html" class="nav-link hover:text-orange-200 transition">About</a></li>
+        <li><a href="contact.html" class="nav-link hover:text-orange-200 transition">Contact</a></li>
         
         <!-- Cart Icon -->
         <li class="relative ml-2">
@@ -66,11 +67,11 @@
     <!-- Mobile Menu - Hidden by default -->
     <div class="md:hidden hidden bg-orange-700 border-t border-orange-600" id="mobileMenu">
       <ul class="py-4 space-y-2">
-        <li><a href="index.html" class="block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Home</a></li>
-        <li><a href="services.html" class="block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Services</a></li>
-        <li><a href="shop.html" class="block px-4 py-2 text-orange-200 border-l-4 border-white">Shop</a></li>
-        <li><a href="about.html" class="block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">About</a></li>
-        <li><a href="contact.html" class="block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Contact</a></li>
+        <li><a href="index.html" class="mobile-link block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Home</a></li>
+        <li><a href="services.html" class="mobile-link block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Services</a></li>
+        <li><a href="shop.html" class="mobile-link block px-4 py-2 text-orange-200 border-l-4 border-white">Shop</a></li>
+        <li><a href="about.html" class="mobile-link block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">About</a></li>
+        <li><a href="contact.html" class="mobile-link block px-4 py-2 text-white hover:text-orange-200 hover:bg-orange-600 transition">Contact</a></li>
       </ul>
     </div>
   </div>
@@ -80,7 +81,7 @@
 <script src="https://js.paystack.co/v1/inline.js"></script>
 
 <!-- Enhanced Hero Section -->
-<section class="relative bg-gradient-to-r from-orange-600 via-orange-700 to-red-600 text-white py-24 mt-16 overflow-hidden">
+<section class="relative bg-gradient-to-r from-orange-600 via-orange-700 to-red-600 bg-photo photo-smart1 tint-dark text-white py-24 mt-16 overflow-hidden">
   <div class="absolute inset-0 bg-black opacity-20"></div>
   <div class="relative max-w-6xl mx-auto px-6 text-center">
     <div class="inline-block bg-white bg-opacity-20 backdrop-blur-sm rounded-full px-6 py-2 mb-6">
@@ -127,7 +128,7 @@
 
 
   <!-- Enhanced Products Section -->
-  <section class="py-16 px-6">
+  <section class="py-16 px-6 bg-photo photo-smart2 tint-light">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16">
         <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Premium Products</h2>
@@ -580,7 +581,7 @@
   <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" onclick="toggleCart()"></div>
 
   <!-- Trust Badges & Features -->
-  <section class="bg-gray-50 py-16">
+  <section class="bg-gray-50 py-16 bg-photo photo-house tint-light">
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid md:grid-cols-4 gap-8 text-center">
         <div class="flex flex-col items-center">
@@ -653,12 +654,12 @@
   <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" onclick="toggleCart()"></div>
 
   <!-- Footer -->
-  <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-12">
+  <footer class="bg-photo photo-cctv tint-dark bg-gradient-to-r from-gray-800 to-gray-900 text-white py-12">
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid md:grid-cols-4 gap-8">
         <div>
-          <h3 class="text-xl font-bold mb-4 flex items-center">
-            <i class="fas fa-shield-alt mr-2"></i>Safety Pro
+          <h3 class="text-xl font-bold mb-4 flex items-center brand-title">
+            <img src="assets/images/logo.jpeg" alt="Safety Pro Installations logo" class="footer-logo">Safety Pro
           </h3>
           <p class="text-gray-300 mb-4">Your trusted partner for smart home security solutions in Ghana.</p>
           <div class="flex space-x-4">
@@ -1038,5 +1039,6 @@
     }
   </script>
 
+  <script src="assets/site.js"></script>
 </body>
 </html>
