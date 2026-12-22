@@ -48,7 +48,7 @@
   <div class="max-w-7xl mx-auto px-4">
     <div class="flex justify-between items-center h-16">
       <a href="index.html" class="text-white font-extrabold text-xl flex items-center floating">
-        <img src="assets/images/logo.jpeg" alt="Safety Pro Installations logo" class="brand-logo mr-2">Safety Pro
+        <img src="assets/images/logo-2.jpeg" alt="Safety Pro Installations logo" class="brand-logo mr-2">Safety Pro
       </a>
       <!-- Mobile Menu Button -->
       <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
@@ -139,6 +139,7 @@
       </div>
       
       <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+        <div id="enquiry-context" class="hidden mb-6 bg-gradient-to-r from-orange-50 to-red-50 border border-orange-200 rounded-2xl p-5"></div>
         <form action="https://formspree.io/f/mldwzygd" method="POST" onsubmit="handleSubmit(event)" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
@@ -274,7 +275,9 @@
           email: email,
           message: message,
           phone: phone,
-          service: service
+          service: service,
+          package: window.__enquiryPackage ? window.__enquiryPackage.name : '',
+          package_details: window.__enquiryPackage ? window.__enquiryPackage.details : ''
         })
       });
 
@@ -302,6 +305,64 @@
       submitButton.disabled = false;
     }
   }
+
+  // Package details carried over from the Services page (?package=...)
+  const PACKAGE_DETAILS = {
+    'smart-starter': {
+      name: 'Smart Starter',
+      price: 'GHS 8,500+',
+      tagline: 'Perfect for beginners',
+      features: ['Basic smart lighting (3 rooms)', 'Smart door lock', 'Mobile app setup', 'Basic installation', '6 months support']
+    },
+    'smart-home-pro': {
+      name: 'Smart Home Pro',
+      price: 'GHS 10,500+',
+      tagline: 'Complete smart home solution',
+      features: ['Full home smart lighting', '4-camera CCTV system', 'Smart gate & access control', 'Climate control system', 'Professional installation', '2 years warranty & support']
+    },
+    'smart-luxury': {
+      name: 'Smart Luxury',
+      price: 'GHS 25,000+',
+      tagline: 'Ultimate luxury experience',
+      features: ['Everything in Pro package', 'Multi-room audio system', 'Solar energy management', 'Advanced security sensors', 'Custom automation scenes', 'Lifetime support']
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const pkgKey = params.get('package');
+  const svcKey = params.get('service');
+  const enquiryBox = document.getElementById('enquiry-context');
+  window.__enquiryPackage = null;
+
+  if (pkgKey && PACKAGE_DETAILS[pkgKey]) {
+    const pkg = PACKAGE_DETAILS[pkgKey];
+    window.__enquiryPackage = {
+      name: pkg.name + ' — ' + pkg.price,
+      details: pkg.tagline + '. Includes: ' + pkg.features.join('; ')
+    };
+    if (enquiryBox) {
+      enquiryBox.classList.remove('hidden');
+      enquiryBox.innerHTML =
+        '<div class="flex items-start gap-3">' +
+          '<i class="fas fa-box-open text-orange-600 text-xl mt-1"></i>' +
+          '<div>' +
+            '<p class="font-bold text-gray-800">Package of interest: ' + pkg.name +
+              ' <span class="text-orange-600">(' + pkg.price + ')</span></p>' +
+            '<p class="text-sm text-gray-600">' + pkg.tagline + ' — includes ' +
+              pkg.features.join(', ') + '.</p>' +
+            '<p class="text-xs text-gray-400 mt-1">This package and its details will be included in your quote email.</p>' +
+          '</div>' +
+        '</div>';
+    }
+  }
+
+  // Pre-select the service dropdown when arriving via a "Get Quote" button
+  if (svcKey) {
+    const serviceSelect = document.getElementById('service');
+    if (serviceSelect && Array.from(serviceSelect.options).some(o => o.value === svcKey)) {
+      serviceSelect.value = svcKey;
+    }
+  }
 </script>
 
   <!-- Footer -->
@@ -310,7 +371,7 @@
       <div class="grid md:grid-cols-4 gap-8">
         <div>
           <h3 class="text-xl font-bold mb-4 flex items-center brand-title">
-            <img src="assets/images/logo.jpeg" alt="Safety Pro Installations logo" class="footer-logo">Safety Pro
+            <img src="assets/images/logo-2.jpeg" alt="Safety Pro Installations logo" class="footer-logo">Safety Pro
           </h3>
           <p class="text-gray-300 mb-4">Your trusted partner for smart home security solutions in Ghana.</p>
           <div class="flex space-x-4">

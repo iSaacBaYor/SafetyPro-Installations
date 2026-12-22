@@ -38,6 +38,37 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    /* Christmas popup */
+    .xmas-overlay { animation: xmasFade 0.4s ease; }
+    .xmas-card { animation: xmasPop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes xmasFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes xmasPop {
+      from { opacity: 0; transform: translateY(36px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: #fff;
+      opacity: 0.85;
+      pointer-events: none;
+      animation: snowFall linear infinite;
+      text-shadow: 0 0 6px rgba(255,255,255,0.6);
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-card, .xmas-overlay, .snowflake, .xmas-widget-pulse { animation: none !important; }
+    }
+    .xmas-widget-pulse {
+      animation: widgetPulse 2s ease-in-out infinite;
+    }
+    @keyframes widgetPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+    }
   </style>
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-orange-50 text-gray-900">
@@ -48,7 +79,7 @@
     <div class="flex justify-between items-center h-16">
       <!-- Logo / Brand -->
       <a href="index.html" class="text-white font-extrabold text-xl flex items-center floating">
-        <img src="assets/images/logo.jpeg" alt="Safety Pro Installations logo" class="brand-logo mr-2">Safety Pro
+        <img src="assets/images/logo-2.jpeg" alt="Safety Pro Installations logo" class="brand-logo mr-2">Safety Pro
       </a>
       
       <!-- Mobile Menu Button -->
@@ -461,7 +492,7 @@
       <div class="grid md:grid-cols-4 gap-8">
         <div>
           <h3 class="text-xl font-bold mb-4 flex items-center brand-title">
-            <img src="assets/images/logo.jpeg" alt="Safety Pro Installations logo" class="footer-logo">Safety Pro
+            <img src="assets/images/logo-2.jpeg" alt="Safety Pro Installations logo" class="footer-logo">Safety Pro
           </h3>
           <p class="text-gray-300 mb-4">Your trusted partner for smart home security solutions in Ghana.</p>
           <div class="flex space-x-4">
@@ -523,5 +554,92 @@
   </script>
 
   <script src="assets/site.js"></script>
+
+  <!-- Christmas Popup -->
+  <div id="xmasPopup" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm xmas-overlay" onclick="closeXmasPopup()"></div>
+
+    <!-- Falling snow -->
+    <span class="snowflake text-xl" style="left:6%;  animation-duration:9s;  animation-delay:0s;">❄</span>
+    <span class="snowflake text-sm" style="left:14%; animation-duration:12s; animation-delay:2s;">❅</span>
+    <span class="snowflake text-lg" style="left:24%; animation-duration:10s; animation-delay:4s;">❄</span>
+    <span class="snowflake text-sm" style="left:36%; animation-duration:13s; animation-delay:1s;">❅</span>
+    <span class="snowflake text-xl" style="left:48%; animation-duration:9.5s;animation-delay:3s;">❄</span>
+    <span class="snowflake text-sm" style="left:60%; animation-duration:11s; animation-delay:5s;">❅</span>
+    <span class="snowflake text-lg" style="left:71%; animation-duration:10.5s;animation-delay:0.5s;">❄</span>
+    <span class="snowflake text-sm" style="left:82%; animation-duration:12.5s;animation-delay:2.5s;">❅</span>
+    <span class="snowflake text-xl" style="left:92%; animation-duration:9s;  animation-delay:4.5s;">❄</span>
+
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden xmas-card">
+      <!-- Close button -->
+      <button onclick="closeXmasPopup()" aria-label="Close"
+        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 text-gray-500 hover:bg-red-500 hover:text-white transition flex items-center justify-center shadow">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <img src="assets/images/christmas-2.jpg" alt="Merry Christmas" class="w-full h-52 object-cover">
+
+      <div class="p-8 text-center relative">
+        <div class="text-4xl mb-3">🎄🎅</div>
+        <h3 class="text-3xl font-extrabold mb-2">
+          <span class="bg-gradient-to-r from-red-600 via-green-600 to-red-600 bg-clip-text text-transparent">Merry Christmas</span>
+        </h3>
+        <p class="text-gray-600 mb-6 leading-relaxed">
+          Happy holidays from all of us at <strong>Safety Pro Installations</strong>!
+          May your home stay safe, warm and smart this festive season. 🎁
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="contact.html" class="bg-gradient-to-r from-orange-600 to-red-600 text-white px-6 py-3 rounded-full font-bold transition transform hover:scale-105 shadow-lg">
+            Get a Holiday Quote
+          </a>
+          <button onclick="closeXmasPopup()" class="border-2 border-gray-200 text-gray-600 px-6 py-3 rounded-full font-semibold hover:border-red-400 hover:text-red-500 transition">
+            Maybe Later
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsed widget (outside popup so it stays visible when popup closes) -->
+  <button id="xmasWidget" onclick="openXmasPopup()" aria-label="Open Christmas greeting"
+    class="hidden fixed bottom-5 right-5 z-[100] w-14 h-14 rounded-full bg-gradient-to-br from-red-600 to-green-700 text-white text-2xl shadow-2xl items-center justify-center xmas-widget-pulse border-2 border-white/40">
+    🎄
+  </button>
+
+  <script>
+    const xmasPopup = document.getElementById('xmasPopup');
+    const xmasWidget = document.getElementById('xmasWidget');
+
+    function openXmasPopup() {
+      xmasPopup.classList.remove('hidden');
+      xmasPopup.classList.add('flex');
+      xmasWidget.classList.add('hidden');
+      xmasWidget.classList.remove('flex');
+    }
+
+    function closeXmasPopup() {
+      // Collapse into the small corner widget instead of disappearing
+      xmasPopup.classList.add('hidden');
+      xmasPopup.classList.remove('flex');
+      xmasWidget.classList.remove('hidden');
+      xmasWidget.classList.add('flex');
+    }
+
+    // Show popup 5 seconds after page load (once per browser session)
+    setTimeout(function () {
+      if (!sessionStorage.getItem('xmasPopupDismissed')) {
+        openXmasPopup();
+      } else {
+        // Already dismissed this session — offer the widget instead
+        xmasWidget.classList.remove('hidden');
+        xmasWidget.classList.add('flex');
+      }
+    }, 5000);
+
+    // Close on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !xmasPopup.classList.contains('hidden')) closeXmasPopup();
+    });
+  </script>
 </body>
 </html>
